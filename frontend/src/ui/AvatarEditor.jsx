@@ -15,7 +15,10 @@ import {
 import * as THREE from 'three';
 
 // --- CONFIGURATION ---
-const STACY_URL = 'https://s3-us-west-2.amazonaws.com/s.cdpn.io/1376484/stacy_lightweight.glb';
+// const STACY_URL = '/3dCharacters/characterOne.glb';
+
+const STACY_URL = '/3dCharacters/cac-1769004852556.glb';
+
 
 // --- LOGGING UTILITY ---
 const logUpdate = (phase, status, message) => {
@@ -44,7 +47,7 @@ function Loader() {
     );
 }
 
-function Avatar({ hairColor, currentAnimation, onAnimationsLoaded }) {
+function Avatar({ hairColor, currentAnimation, onAnimationsLoaded, scale = 1 }) {
     const { scene, animations } = useGLTF(STACY_URL);
     const { ref, actions, names } = useAnimations(animations, scene);
 
@@ -91,10 +94,10 @@ function Avatar({ hairColor, currentAnimation, onAnimationsLoaded }) {
         }
     }, [currentAnimation, actions, names]);
 
-    return <primitive object={scene} ref={ref} scale={2} position={[0, -1, 0]} />;
+    return <primitive object={scene} ref={ref} scale={scale} position={[0, -1, 0]} />;
 }
 
-const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimation, animationsList }) => {
+const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimation, animationsList, avatarScale, setAvatarScale }) => {
     return (
         <div className="absolute top-0 right-0 w-80 h-full glass-panel z-10 flex flex-col p-6 overflow-y-auto">
             <div className="mb-8">
@@ -132,8 +135,8 @@ const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimati
                             key={anim}
                             onClick={() => setCurrentAnimation(anim)}
                             className={`text-left px-4 py-3 rounded-lg border transition-all flex items-center justify-between group ${currentAnimation === anim
-                                    ? 'bg-primary/20 border-primary text-white shadow-neon'
-                                    : 'bg-white/5 border-white/10 text-gray-400 hover:bg-white/10'
+                                ? 'bg-primary/20 border-primary text-white shadow-neon'
+                                : 'bg-white/5 border-white/10 text-gray-400 hover:bg-white/10'
                                 }`}
                         >
                             <span className="text-xs font-bold uppercase tracking-wider">{anim}</span>
@@ -147,6 +150,25 @@ const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimati
                 </div>
             </div>
 
+            {/* SCALE CONTROL */}
+            <div className="mb-4">
+                <label className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 block">
+                    Scale Calibration
+                </label>
+                <div className="flex items-center gap-2">
+                    <input
+                        type="range"
+                        min="0.01"
+                        max="3"
+                        step="0.01"
+                        value={avatarScale}
+                        onChange={(e) => setAvatarScale(parseFloat(e.target.value))}
+                        className="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:rounded-full hover:[&::-webkit-slider-thumb]:scale-125 transition-all"
+                    />
+                    <span className="text-xs font-mono text-primary w-8 text-right">{avatarScale.toFixed(2)}x</span>
+                </div>
+            </div>
+
             {/* LOGS PANEL */}
             <div className="mt-auto h-32 bg-black/40 rounded border border-white/5 p-3 font-mono text-[9px] text-gray-500 flex flex-col gap-1 overflow-hidden">
                 <div className="flex justify-between text-primary/40 border-b border-white/5 pb-1 mb-1">
@@ -154,10 +176,10 @@ const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimati
                     <span className="animate-pulse">ONLINE</span>
                 </div>
                 <div className="flex flex-col-reverse gap-1 overflow-y-auto">
-                    <div className="text-white opacity-80">> Ready for deployment...</div>
-                    <div>> Rendering engine: WebGL 2.0</div>
-                    <div>> Shaders compiled successfully</div>
-                    <div>> Mesh data synchronized</div>
+                    <div className="text-white opacity-80"> Ready for deployment...</div>
+                    <div>Rendering engine: WebGL 2.0</div>
+                    <div> Shaders compiled successfully</div>
+                    <div> Mesh data synchronized</div>
                 </div>
             </div>
 
@@ -172,6 +194,7 @@ export default function AvatarEditor() {
     const [hairColor, setHairColor] = useState('#00FF00');
     const [currentAnimation, setCurrentAnimation] = useState('idle');
     const [availableAnimations, setAvailableAnimations] = useState([]);
+    const [avatarScale, setAvatarScale] = useState(0.2);
 
     useEffect(() => {
         logUpdate('Main', 'Init', 'Nexus Avatar Studio v1.0.4');
@@ -191,11 +214,12 @@ export default function AvatarEditor() {
                         <pointLight position={[-5, 5, -5]} intensity={1} color="#00ff80" />
 
                         <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
-                            <Center top>
+                            <Center>
                                 <Avatar
                                     hairColor={hairColor}
                                     currentAnimation={currentAnimation}
                                     onAnimationsLoaded={setAvailableAnimations}
+                                    scale={avatarScale}
                                 />
                             </Center>
                         </Float>
@@ -210,12 +234,12 @@ export default function AvatarEditor() {
                     </Suspense>
 
                     <OrbitControls
-                        enablePan={false}
-                        minDistance={2.5}
-                        maxDistance={10}
-                        minPolarAngle={Math.PI / 4}
+                        enablePan={true}
+                        minDistance={2}
+                        maxDistance={50}
+                        minPolarAngle={0}
                         maxPolarAngle={Math.PI / 1.6}
-                        target={[0, 0.5, 0]}
+                        target={[0, 1.5, 0]}
                     />
                 </Canvas>
 
@@ -265,7 +289,10 @@ export default function AvatarEditor() {
                 setHairColor={setHairColor}
                 currentAnimation={currentAnimation}
                 setCurrentAnimation={setCurrentAnimation}
+                setCurrentAnimation={setCurrentAnimation}
                 animationsList={availableAnimations}
+                avatarScale={avatarScale}
+                setAvatarScale={setAvatarScale}
             />
         </div>
     );

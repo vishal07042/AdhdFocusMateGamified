@@ -1,6 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function SessionBooking() {
+    const navigate = useNavigate();
     return (
         <>
             <meta charSet="utf-8" />
@@ -416,7 +418,7 @@ export default function SessionBooking() {
                                         </div>
                                     </div>
                                 </div>
-                                <button className="w-full bg-primary py-5 rounded-2xl text-black font-black text-lg uppercase tracking-widest glow-pulse hover:scale-[1.01] transition-all flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(0,255,204,0.4)]">
+                                <button className="w-full bg-primary py-5 rounded-2xl text-black font-black text-lg uppercase tracking-widest glow-pulse hover:scale-[1.01] transition-all flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(0,255,204,0.4)]" onClick={() => navigate('/PartnerMatchingArena')}>
                                     <span className="material-symbols-outlined font-black">bolt</span>
                                     IGNITE FOCUS SESSION
                                 </button>

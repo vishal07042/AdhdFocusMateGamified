@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // --- Sub-Components for Part 1 (Marketing / Intro) ---
 
@@ -70,7 +71,11 @@ const NavbarOne = () => (
     </div>
 );
 
-const HeroOne = () => (
+const HeroOne = () =>{ 
+
+    const navigate = useNavigate();
+    
+    return(
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         <div className="absolute inset-0 mesh-gradient pointer-events-none" />
         <div className="absolute top-1/4 -left-20 w-96 h-96 bg-accent-purple/10 blur-[120px] rounded-full" />
@@ -92,7 +97,7 @@ const HeroOne = () => (
                 the power of digital body doubling to unlock your flow state instantly.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button className="w-full sm:w-auto px-8 py-4 bg-primary text-black font-bold rounded-xl text-lg hover:shadow-[0_0_30px_rgba(0,255,128,0.4)] transition-all">
+                <button className="w-full sm:w-auto px-8 py-4 bg-primary text-black font-bold rounded-xl text-lg hover:shadow-[0_0_30px_rgba(0,255,128,0.4)] transition-all" onClick={() => navigate('/dashboard')}>
                     Start Your First Session
                 </button>
                 <button className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white font-medium rounded-xl text-lg hover:bg-white/10 transition-all">
@@ -106,7 +111,7 @@ const HeroOne = () => (
             </div>
         </div>
     </section>
-);
+)};
 
 const StruggleSection = () => (
     <section className="py-24 relative" id="struggle">

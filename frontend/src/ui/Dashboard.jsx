@@ -1,6 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Dashboard() {
+    const navigate = useNavigate();
     return (
         <>
             <meta charSet="utf-8" />
@@ -209,7 +211,7 @@ export default function Dashboard() {
                                 Control Center
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <button className="flex items-center justify-between p-1 bg-primary hover:bg-primary/90 text-background-dark rounded-xl group transition-all duration-300 shadow-[0_0_30px_rgba(0,255,128,0.2)]">
+                                <button className="flex items-center justify-between p-1 bg-primary hover:bg-primary/90 text-background-dark rounded-xl group transition-all duration-300 shadow-[0_0_30px_rgba(0,255,128,0.2)]"  onClick={() => navigate('/sessionbooking')}>
                                     <div className="flex items-center gap-4 pl-6">
                                         <span className="material-symbols-outlined text-3xl font-bold">
                                             bolt
@@ -227,7 +229,10 @@ export default function Dashboard() {
                                         <span className="material-symbols-outlined">arrow_forward</span>
                                     </div>
                                 </button>
-                                <button className="flex items-center justify-between p-1 bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 group transition-all duration-300">
+                                <button
+                                    onClick={() => navigate('/calendar')}
+                                    className="flex items-center justify-between p-1 bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 group transition-all duration-300"
+                                >
                                     <div className="flex items-center gap-4 pl-6">
                                         <span className="material-symbols-outlined text-3xl">
                                             event_repeat

@@ -11,6 +11,9 @@ import Calendar from './ui/Calender';
 import Badges from './ui/Badges';
 import Leaderboard from './ui/LeaderBoard';
 import SessionBooking from './ui/SessionBooking';
+import AchievementPageGallery from './ui/AchievementPageGallary';
+import OnlinePartner from './ui/OnlinePartners';
+import PartnerMatchingArena from './ui/PatnerMatchingArena';
 // import VideoRoom from './ui/VideoRoom';
 function App() {
   return (
@@ -21,9 +24,12 @@ function App() {
           <Route path="/landing" element={<Landing />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/calendar" element={<Calendar />} />
-          <Route path="/badges" element={<Badges />} />
+          {/* <Route path="/badges" element={<Badges />} /> */}
+          <Route path="/achievement" element={<AchievementPageGallery />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/sessionbooking" element={<SessionBooking />} />
+          <Route path="/onlinepartner" element={<OnlinePartner />} /> 
+          <Route path="/partnermatchingarena" element= {<PartnerMatchingArena />} />     
 
           {/* <Route path="/room/:roomId" element={<VideoRoom />} /> */}
           <Route path="/avatar" element={<AvatarEditor />} />

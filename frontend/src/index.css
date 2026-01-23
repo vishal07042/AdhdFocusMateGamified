@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00ff80;
+  --color-secondary: #00BFFF;
+  --color-electric-blue: #00C0FF;
+  --color-glow-purple: #C000FF;
+  --color-background-light: #f7f7f7;
+  --color-background-dark: #000000;
+  --color-surface-dark: #1A1A1A;
+  --color-surface-lighter: #1C232E;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  --shadow-neon: 0 0 10px rgba(0, 255, 128, 0.5), 0 0 20px rgba(0, 255, 128, 0.3);
+  --shadow-neon-strong: 0 0 15px rgba(0, 255, 128, 0.7), 0 0 30px rgba(0, 255, 128, 0.4);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glow-hover: 0 0 15px rgba(0, 255, 128, 0.4); 
+
+  --animate-float-1: float 6s ease-in-out infinite;
+  --animate-float-2: float 8s ease-in-out infinite reverse;
+  --animate-float-3: float 7s ease-in-out infinite 1s;
+  --animate-pulse-fast: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-beam-pulse: beam 2s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-20px) translateX(10px); }
+  }
+  @keyframes beam {
+    0%, 100% { opacity: 0.4; height: 60vh; }
+    50% { opacity: 0.8; height: 65vh; }
+  }
+}
+
+/* Custom Utilities */
+.glass-panel {
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #000000;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #00ff80;
+}

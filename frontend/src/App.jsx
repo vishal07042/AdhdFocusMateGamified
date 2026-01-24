@@ -17,26 +17,48 @@ import PartnerMatchingArena from './ui/PatnerMatchingArena';
 import VideoRoom from './ui/VideoRoom';
 import AvatarOwned from './ui/AvatarOwned';
 
+import { SignedIn, SignedOut, SignIn, RedirectToSignIn } from '@clerk/clerk-react';
+import OnlineHeartbeat from './components/OnlineHeartbeat';
+
 function App() {
+  const ProtectedRoute = ({ children }) => (
+    <>
+      <SignedIn>{children}</SignedIn>
+      <SignedOut><RedirectToSignIn /></SignedOut>
+    </>
+  );
+
   return (
     <Router>
       <PeerProvider>
+        <OnlineHeartbeat />
         <Routes>
+          {/* Public Routes */}
           <Route path="/" element={<Landing />} />
           <Route path="/landing" element={<Landing />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/calendar" element={<Calendar />} />
-          {/* <Route path="/badges" element={<Badges />} /> */}
-          <Route path="/achievement" element={<AchievementPageGallery />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-          <Route path="/sessionbooking" element={<SessionBooking />} />
-          <Route path="/onlinepartner" element={<OnlinePartner />} />
-          <Route path="/partnermatchingarena" element={<PartnerMatchingArena />} />
+          <Route
+            path="/sign-in/*"
+            element={
+              <div className="flex items-center justify-center h-screen bg-black">
+                <SignIn routing="path" path="/sign-in" afterSignInUrl="/dashboard" />
+              </div>
+            }
+          />
 
-          <Route path="/room/:roomId" element={<VideoRoom />} />
-          <Route path="/room" element={<VideoRoom />} />
-          <Route path="/avatar" element={<AvatarEditor />} />
-          <Route path="/avatarowned" element={<AvatarOwned />} />
+          {/* Protected Routes */}
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/calendar" element={<ProtectedRoute><Calendar /></ProtectedRoute>} />
+          {/* <Route path="/badges" element={<ProtectedRoute><Badges /></ProtectedRoute>} /> */}
+          <Route path="/achievement" element={<ProtectedRoute><AchievementPageGallery /></ProtectedRoute>} />
+          <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
+          <Route path="/sessionbooking" element={<ProtectedRoute><SessionBooking /></ProtectedRoute>} />
+          <Route path="/onlinepartner" element={<ProtectedRoute><OnlinePartner /></ProtectedRoute>} />
+          <Route path="/partnermatchingarena" element={<ProtectedRoute><PartnerMatchingArena /></ProtectedRoute>} />
+
+          <Route path="/room/:roomId" element={<ProtectedRoute><VideoRoom /></ProtectedRoute>} />
+          <Route path="/room" element={<ProtectedRoute><VideoRoom /></ProtectedRoute>} />
+          <Route path="/avatar" element={<ProtectedRoute><AvatarEditor /></ProtectedRoute>} />
+          <Route path="/avatarowned" element={<ProtectedRoute><AvatarOwned /></ProtectedRoute>} />
         </Routes>
       </PeerProvider>
     </Router>

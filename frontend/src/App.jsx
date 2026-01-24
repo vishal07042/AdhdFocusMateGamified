@@ -15,6 +15,7 @@ import AchievementPageGallery from './ui/AchievementPageGallary';
 import OnlinePartner from './ui/OnlinePartners';
 import PartnerMatchingArena from './ui/PatnerMatchingArena';
 import VideoRoom from './ui/VideoRoom';
+import AvatarOwned from './ui/AvatarOwned';
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
           <Route path="/room/:roomId" element={<VideoRoom />} />
           <Route path="/room" element={<VideoRoom />} />
           <Route path="/avatar" element={<AvatarEditor />} />
+          <Route path="/avatarowned" element={<AvatarOwned />} />
         </Routes>
       </PeerProvider>
     </Router>

@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function PartnerMatchingArena() {
+    const navigate = useNavigate();
+
+    const handleSyncUp = () => {
+        // Generate a unique room ID
+        const roomId = Math.random().toString(36).substring(7);
+        // Navigate to video room
+        navigate(`/room/${roomId}`);
+    };
+
     return (
         <>
             <meta charSet="utf-8" />
@@ -172,7 +182,10 @@ export default function PartnerMatchingArena() {
                                 </p>
                             </div>
                             <div className="flex gap-2 mt-2">
-                                <button className="flex-1 bg-primary text-black font-bold text-sm py-2.5 rounded-lg shadow-[0_0_15px_rgba(0,255,128,0.4)] hover:shadow-[0_0_25px_rgba(0,255,128,0.6)] hover:bg-[#33ff99] transition-all uppercase tracking-wide">
+                                <button
+                                    onClick={handleSyncUp}
+                                    className="flex-1 bg-primary text-black font-bold text-sm py-2.5 rounded-lg shadow-[0_0_15px_rgba(0,255,128,0.4)] hover:shadow-[0_0_25px_rgba(0,255,128,0.6)] hover:bg-[#33ff99] transition-all uppercase tracking-wide"
+                                >
                                     Sync Up
                                 </button>
                                 <button className="p-2.5 rounded-lg border border-white/20 text-white hover:bg-white/10 transition-colors">

@@ -14,7 +14,8 @@ import SessionBooking from './ui/SessionBooking';
 import AchievementPageGallery from './ui/AchievementPageGallary';
 import OnlinePartner from './ui/OnlinePartners';
 import PartnerMatchingArena from './ui/PatnerMatchingArena';
-// import VideoRoom from './ui/VideoRoom';
+import VideoRoom from './ui/VideoRoom';
+
 function App() {
   return (
     <Router>
@@ -28,10 +29,11 @@ function App() {
           <Route path="/achievement" element={<AchievementPageGallery />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/sessionbooking" element={<SessionBooking />} />
-          <Route path="/onlinepartner" element={<OnlinePartner />} /> 
-          <Route path="/partnermatchingarena" element= {<PartnerMatchingArena />} />     
+          <Route path="/onlinepartner" element={<OnlinePartner />} />
+          <Route path="/partnermatchingarena" element={<PartnerMatchingArena />} />
 
-          {/* <Route path="/room/:roomId" element={<VideoRoom />} /> */}
+          <Route path="/room/:roomId" element={<VideoRoom />} />
+          <Route path="/room" element={<VideoRoom />} />
           <Route path="/avatar" element={<AvatarEditor />} />
         </Routes>
       </PeerProvider>

@@ -1,0 +1,108 @@
+{
+  "profile": {
+    "id": "agent-zero",
+    "name": "Agent Zero",
+    "title": "Level 12 Focus Adept",
+    "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuCTB9XFa2fJKx9ezW3I2DwbsCUkfIwyyMooMBAXy5fxTRVTBhhh9NXRC1rKjnJNvR0etKEDD4nI8-UZ5c96HdtTD6ZgfLS9V3QczzIpUukkGHiVLWj8LkloUZPAm-zwE4qgGxVGSjj1X2JSdAepTD79DbShnIcimZO4JtHV7GIQrb7ux9V-wUnobnXMod8hdRt6roAzjdXLpvxc4r9j-DgqulInjEQcOxVVVTZybgy0t71aBuJCvT9jEpIy_QHbrw4ljYiYlKxRsHk",
+    "streakDays": 14,
+    "level": 12,
+    "xp": 850,
+    "xpTarget": 1000,
+    "weeklyGoalHours": 18,
+    "efficiencyGain": 2
+  },
+  "sessions": [
+    {
+      "id": "sess-focus-1",
+      "title": "Morning Focus Sprint",
+      "description": "Inbox zero and sprint planning.",
+      "start": "2026-04-03T13:00:00.000Z",
+      "end": "2026-04-03T14:30:00.000Z",
+      "calendarId": "focus",
+      "zone": "Neuro Room 01",
+      "attendees": 2
+    },
+    {
+      "id": "sess-pair-1",
+      "title": "Body Double Coding",
+      "description": "Ship the dashboard interaction fixes.",
+      "start": "2026-04-03T16:00:00.000Z",
+      "end": "2026-04-03T17:00:00.000Z",
+      "calendarId": "body-double",
+      "zone": "Partner Deck A",
+      "attendees": 2
+    },
+    {
+      "id": "sess-plan-1",
+      "title": "Weekly Planning Reset",
+      "description": "Review tasks and arrange next milestones.",
+      "start": "2026-04-04T15:00:00.000Z",
+      "end": "2026-04-04T16:00:00.000Z",
+      "calendarId": "planning",
+      "zone": "Strategy Bay",
+      "attendees": 1
+    },
+    {
+      "id": "sess-focus-2",
+      "title": "Deep Work: Terminal Velocity",
+      "description": "Two sprint blocks for feature delivery.",
+      "start": "2026-04-05T14:00:00.000Z",
+      "end": "2026-04-05T15:30:00.000Z",
+      "calendarId": "focus",
+      "zone": "Deep Work Zone",
+      "attendees": 10
+    },
+    {
+      "id": "sess-focus-3",
+      "title": "Focus Flow: Minimalist Hub",
+      "description": "Pomodoro with accountability partner.",
+      "start": "2026-04-05T16:30:00.000Z",
+      "end": "2026-04-05T17:25:00.000Z",
+      "calendarId": "body-double",
+      "zone": "Solo Chamber",
+      "attendees": 4
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": "agent-zero",
+      "name": "Agent Zero",
+      "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuA6H6ce5r_GWleJKdGpQDlGiqHq88wIHow522J_cQqmG5X_FuXY9K1aCftfhtJyKCTW7moMK8dyjw8PmWRBT3ZzNeazt_Bmp8XsQTQ5wKBFhh8NbuIYpMjOMeYQEeSsLaOLegSD6Y3zaHmkIMex9ZV2XlsWSw3HMHBp62Cde0Xvy1DPnJDr6IQNz6w0BCPAtCnSnkgrvWH45pfxcSp7Tz04IdrXV1MXSvUeZOglaz-S85GkSOu1FHyykfmLxxHw3qmSAVDslfysbpg",
+      "baseHours": 128.8,
+      "streak": 14,
+      "trend": 2.4
+    },
+    {
+      "id": "codewiz",
+      "name": "CodeWiz",
+      "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuB15E3vkdHYQpL4hws9UBJFh6lP9mmimoNCJX93CZhNdrXltuVPsJ1BN8D9hhbhOClPqPOvRHP3NgQhQEcjejaGpfdE9AokW5ylNJQet9oGMa8jps7MtHmCZ4-TpPvGJNQD3UQqdRjflJHZUOQH6TN48cut5yxs7Mn062EJ4kM909Y7kv6eLI52AiiwrXBYgEisP4M1WLEXE7IYgUpQuu_lui1G9v83ftGeHMKg2eQQEan4MjPWLgaVDkMkjRZkg86p40YroHIMQ4Y",
+      "baseHours": 115,
+      "streak": 12,
+      "trend": 1.5
+    },
+    {
+      "id": "focusninja",
+      "name": "FocusNinja",
+      "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAjHRaPIqfh0xoWXpnpzrs3sB-nynm1ZgKHMIUf4UC1ONSqbhR7C7KBFc61Nzq9ALuE-Ur_4COwrHR4qT1W7917JA6FEn_B-1hhH-86VtOBaorr27WHb-zr0W-OzWxiHZechXjBBRitHFXGJhV-qoOfgR3HQnwLgg3nc6RSLRJ5u7sGqqxZ2bS3VNaGGgxVC3ulP6A7UpWfsEJ4z8hxeWaL4Qa7bvtUryv7nqKqjN9bZnJIzCsJ16f7h77A1oWNgJKLH3xOpWGmmWc",
+      "baseHours": 108,
+      "streak": 10,
+      "trend": -0.5
+    },
+    {
+      "id": "pixelmage",
+      "name": "PixelMage",
+      "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuByldcEqL8tcEx-onpHEBcRFpWFePqnGmXTg5DQLBmRj3g2W9V67A9MhMYXU4cRg7TJBBVhyT7Sk8L-wkvQRDK8AYcuqtE78IA8qwQcUXEV-lCjMOVZsQAzB3vo8BZTD5GzQSGQYP8mUFG1jARwCBfhsbFNlUOAYj62y9JRvCUrlWvbmVHvBb9107YWCT4cUZGAJJJLJ9AOIOTYz3UEum52AfwIy699pMlRShuUWl82ZYmZLDPVpkPADJIq_1gYmU633WByol9zt7Q",
+      "baseHours": 102,
+      "streak": 8,
+      "trend": 2
+    },
+    {
+      "id": "neuronav",
+      "name": "NeuroNav",
+      "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuA7-MKGxztojAxuVyGRuxl2MEBxsuaTIvj5D1r85Xp15hJFuP1VnpsT787OBnP8VpWC56E-wanKBET9t6bOKXay47RZfOtSbJRSP5Tp5EHgT6sj0lwzsiq4rTUlDjWwuGQJfbuCqXtsD70Wnzy1FEOykcUL86GyeqqiDKp2Ih1DE4t55xFEWDlVbzsr_3JdQVPAVaShpq5cH9mwBncTyM2WhmQzhWiHg2DFO8xSUkN6EqDLWnKa7qSG9YpQdIGzz-tsJTXOXAdm9GE",
+      "baseHours": 98,
+      "streak": 7,
+      "trend": 0.8
+    }
+  ]
+}

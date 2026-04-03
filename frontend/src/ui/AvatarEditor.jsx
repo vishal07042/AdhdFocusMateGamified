@@ -10,14 +10,15 @@ import {
     Float,
     Center,
     useProgress,
-    Html
+    Html,
+    Grid
 } from '@react-three/drei';
 import * as THREE from 'three';
 
 // --- CONFIGURATION ---
 // const STACY_URL = '/3dCharacters/characterOne.glb';
 
-const STACY_URL = '/3dCharacters/cac-1769004852556.glb';
+const STACY_URL = '/3dCharacters/RosaSaelescharacter.glb';
 
 
 // --- LOGGING UTILITY ---
@@ -108,7 +109,7 @@ const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimati
             </div>
 
             {/* HAIR COLOR */}
-            <div className="mb-8">
+            {/* <div className="mb-8">
                 <label className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 block">
                     Hair Pigment
                 </label>
@@ -122,7 +123,7 @@ const EditorUI = ({ hairColor, setHairColor, currentAnimation, setCurrentAnimati
                         />
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* ANIMATIONS */}
             <div className="mb-8 flex-1">
@@ -208,10 +209,20 @@ export default function AvatarEditor() {
                     <PerspectiveCamera makeDefault position={[0, 1.2, 5]} fov={40} />
 
                     <Suspense fallback={<Loader />}>
-                        <Environment preset="night" />
-                        <ambientLight intensity={0.2} />
-                        <spotLight position={[5, 10, 5]} angle={0.3} penumbra={1} intensity={2} castShadow />
-                        <pointLight position={[-5, 5, -5]} intensity={1} color="#00ff80" />
+                        <Environment preset="city" />
+                        <color attach="background" args={['#15151a']} />
+                        <ambientLight intensity={0.5} />
+                        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} castShadow />
+                        <pointLight position={[-10, -10, -10]} intensity={1} />
+
+                        <Grid
+                            position={[0, -0.01, 0]}
+                            args={[10, 10]}
+                            cellColor="#444"
+                            sectionColor="#888"
+                            fadeDistance={30}
+                            fadeStrength={1}
+                        />
 
                         <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
                             <Center>
@@ -234,12 +245,14 @@ export default function AvatarEditor() {
                     </Suspense>
 
                     <OrbitControls
+                        makeDefault
                         enablePan={true}
+                        enableZoom={true}
                         minDistance={2}
                         maxDistance={50}
                         minPolarAngle={0}
-                        maxPolarAngle={Math.PI / 1.6}
-                        target={[0, 1.5, 0]}
+                        maxPolarAngle={Math.PI / 1.7}
+                        target={[0, 1, 0]}
                     />
                 </Canvas>
 

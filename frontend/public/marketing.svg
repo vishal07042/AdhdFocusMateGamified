@@ -1,0 +1,159 @@
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap');
+      * { font-family: 'Space Grotesk', sans-serif; }
+      
+      .bg { fill: #000000; }
+      .text-white { fill: #ffffff; }
+      .text-primary { fill: #00ff80; }
+      .text-muted { fill: rgba(255, 255, 255, 0.4); }
+      .glow-text { filter: drop-shadow(0 0 10px rgba(0, 255, 128, 0.4)); }
+      
+      .scene { animation-duration: 24s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+      .s1 { animation-name: show-s1; }
+      .s2 { animation-name: show-s2; }
+      .s3 { animation-name: show-s3; }
+      .s4 { animation-name: show-s4; }
+
+      @keyframes show-s1 { 0%, 23% { opacity: 1; visibility: visible; } 25%, 100% { opacity: 0; visibility: hidden; } }
+      @keyframes show-s2 { 0%, 23% { opacity: 0; visibility: hidden; } 25%, 48% { opacity: 1; visibility: visible; } 50%, 100% { opacity: 0; visibility: hidden; } }
+      @keyframes show-s3 { 0%, 48% { opacity: 0; visibility: hidden; } 50%, 73% { opacity: 1; visibility: visible; } 75%, 100% { opacity: 0; visibility: hidden; } }
+      @keyframes show-s4 { 0%, 73% { opacity: 0; visibility: hidden; } 75%, 98% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+      
+      .pulse { animation: pulse 2s infinite alternate; }
+      @keyframes pulse { 0% { opacity: 0.5; filter: drop-shadow(0 0 0px #00ff80); } 100% { opacity: 1; filter: drop-shadow(0 0 15px #00ff80); } }
+
+      .float { animation: float 6s infinite ease-in-out alternate; }
+      @keyframes float { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+      
+      .rotate { animation: rotate 20s infinite linear; }
+      @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+      .slide-up { animation: slideUp 24s infinite ease-out; }
+      @keyframes slideUp {
+        0%, 24% { transform: translateY(40px); opacity: 0; }
+        26%, 45% { transform: translateY(0); opacity: 1; }
+        48%, 100% { opacity: 0; }
+      }
+    </style>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff80"/>
+      <stop offset="100%" stop-color="#00a35c"/>
+    </linearGradient>
+    
+    <filter id="cardDSh">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="#00ff80" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" class="bg" />
+
+  <!-- Background Abstract Elements (Always visible) -->
+  <g opacity="0.1" transform="translate(960, 540)">
+    <g class="rotate">
+      <circle cx="0" cy="0" r="600" fill="none" stroke="#00ff80" stroke-width="2" stroke-dasharray="10 30" />
+      <circle cx="0" cy="0" r="800" fill="none" stroke="#00ff80" stroke-width="1" stroke-dasharray="5 50" />
+    </g>
+  </g>
+  
+  <g opacity="0.15">
+    <circle cx="200" cy="200" r="300" fill="url(#neonGlow)" filter="blur(150px)"/>
+    <circle cx="1720" cy="800" r="400" fill="url(#neonGlow)" filter="blur(200px)"/>
+  </g>
+
+  <!-- SCENE 1: The Hook -->
+  <g class="scene s1">
+    <g transform="translate(960, 540)">
+      <g>
+         <text x="0" y="-40" text-anchor="middle" font-size="80" font-weight="700" class="text-white">Brain feeling like a <tspan fill="#00ff80" filter="url(#glow)">browser</tspan> with</text>
+         <text x="0" y="60" text-anchor="middle" font-size="80" font-weight="700" class="text-white">100 open tabs?</text>
+         <text x="0" y="160" text-anchor="middle" font-size="40" font-weight="400" class="text-muted">Break the ADHD paralysis cycle.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- SCENE 2: The Solution -->
+  <g class="scene s2">
+    <g transform="translate(960, 540)">
+      <g>
+        <rect x="-150" y="-200" width="300" height="80" rx="40" fill="rgba(0, 255, 128, 0.1)" stroke="#00ff80" stroke-width="2" class="pulse"/>
+        <text x="0" y="-145" text-anchor="middle" font-size="30" font-weight="700" class="text-primary tracking-widest">INTRODUCING</text>
+        <text x="0" y="10" text-anchor="middle" font-size="120" font-weight="900" class="text-white glow-text">Neuro-Flow</text>
+        <text x="0" y="100" text-anchor="middle" font-size="40" font-weight="600" fill="#00a35c" letter-spacing="10">GENESIS v1.0</text>
+        <text x="0" y="220" text-anchor="middle" font-size="32" font-weight="400" class="text-muted">Gamified Body Doubling. Pure Focus Matrix.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- SCENE 3: The Demo (Dashboard UI) -->
+  <g class="scene s3">
+    <!-- UI Container -->
+    <g transform="translate(460, 240)">
+      <rect x="0" y="0" width="1000" height="600" rx="30" fill="#0a0a0a" stroke="#1a1a1a" stroke-width="4" filter="url(#cardDSh)"/>
+      <!-- Header -->
+      <text x="60" y="80" font-size="48" font-weight="900" class="text-white">Welcome back, <tspan fill="#00ff80" filter="url(#glow)">Agent Zero.</tspan></text>
+      <text x="60" y="120" font-size="20" font-weight="400" class="text-muted">Focus mode initialized. Cognitive load is optimal.</text>
+      
+      <!-- Cards grid -->
+      <!-- Card 1: Streak -->
+      <g transform="translate(60, 180)">
+        <rect x="0" y="0" width="280" height="200" rx="20" fill="#111111" stroke="#222222" stroke-width="2"/>
+        <text x="30" y="50" font-size="16" font-weight="700" fill="#00ff80" letter-spacing="2">CURRENT STREAK</text>
+        <text x="30" y="120" font-size="64" font-weight="900" class="text-white">14 <tspan font-size="32">DAYS</tspan></text>
+        <circle cx="230" cy="40" r="6" fill="#00ff80" class="pulse"/>
+      </g>
+
+      <!-- Card 2: XP -->
+      <g transform="translate(360, 180)">
+        <rect x="0" y="0" width="580" height="200" rx="20" fill="#111111" stroke="rgba(0, 255, 128, 0.3)" stroke-width="2"/>
+        <text x="40" y="50" font-size="16" font-weight="700" fill="#00ff80" letter-spacing="2">EXPERIENCE LEVEL</text>
+        <text x="40" y="120" font-size="64" font-weight="900" class="text-white">Level 12</text>
+        <!-- Progress Bar Background -->
+        <rect x="40" y="150" width="500" height="16" rx="8" fill="rgba(255, 255, 255, 0.1)"/>
+        <!-- Progress Bar Fill with explicit animation timing mapped to scene 3 (50-75% of 24s -> 12s to 18s) -->
+        <rect x="40" y="150" width="0" height="16" rx="8" fill="url(#neonGlow)">
+             <animate attributeName="width" values="0;0;440;440;0" keyTimes="0;0.5;0.65;0.75;1" dur="24s" repeatCount="indefinite" />
+        </rect>
+        <text x="40" y="140" font-size="14" font-weight="600" class="text-muted">850 / 1000 XP</text>
+      </g>
+
+      <!-- Bottom Card: Command Center -->
+      <g transform="translate(60, 410)">
+        <rect x="0" y="0" width="880" height="130" rx="20" fill="url(#neonGlow)"/>
+        <text x="50" y="60" font-size="32" font-weight="900" fill="#000000">START INSTANT SESSION</text>
+        <text x="50" y="95" font-size="18" font-weight="700" fill="rgba(0, 0, 0, 0.6)">Initialize Body-Doubling Matrix</text>
+        <!-- Animated arrow -->
+        <g transform="translate(750, 40)" class="float">
+          <circle cx="30" cy="25" r="40" fill="rgba(0, 0, 0, 0.2)"/>
+          <path d="M15,25 L45,25 M30,10 L45,25 L30,40" stroke="#000000" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- SCENE 4: The Authority / CTA -->
+  <g class="scene s4">
+    <g transform="translate(960, 540)">
+      <g>
+        <path d="M-80,-150 L0,-250 L80,-150 Z" fill="#00ff80" opacity="0.8" class="pulse float"/>
+        <text x="0" y="20" text-anchor="middle" font-size="100" font-weight="900" class="text-white">Rewire Your <tspan fill="#00ff80" filter="url(#glow)">Brain.</tspan></text>
+        <text x="0" y="100" text-anchor="middle" font-size="40" font-weight="400" class="text-muted">Join thousands of agents in the matrix.</text>
+        
+        <g transform="translate(-200, 180)">
+           <rect x="0" y="0" width="400" height="100" rx="50" fill="#00ff80" filter="url(#glow)"/>
+           <text x="200" y="58" text-anchor="middle" font-size="32" font-weight="700" fill="#000000">COMMENCE UPLINK</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

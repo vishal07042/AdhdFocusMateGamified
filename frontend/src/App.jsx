@@ -4,47 +4,28 @@ import { PeerProvider, usePeer } from './context/PeerContext';
 import PhysicsCanvas from './components/PhysicsCanvas';
 import './App.css';
 
-// Minimal Home Component
-const Home = () => {
-  return (
-    <div>
-      <h1>Video Conferencing App Setup</h1>
-      <nav>
-        <ul>
-          <li><Link to="/room/123">Join Room 123</Link></li>
-        </ul>
-      </nav>
-      <p>Basic routing and PeerJS setup functional.</p>
-    </div>
-  );
-};
-
-// Minimal Room Component
-const Room = () => {
-  const { roomId } = useParams();
-  const { myId, peer } = usePeer();
-
-  return (
-    <div>
-      <h1>Room: {roomId}</h1>
-      <p>My Peer ID: {myId ? myId : 'Connecting...'}</p>
-      <div style={{ marginTop: '20px' }}>
-        <h2>Matter.js Canvas</h2>
-        <PhysicsCanvas />
-      </div>
-    </div>
-  );
-};
-
 import AvatarEditor from './ui/AvatarEditor';
-
+import Landing from './ui/Landing';
+import Dashboard from './ui/Dashboard';
+import Calendar from './ui/Calender';
+import Badges from './ui/Badges';
+import Leaderboard from './ui/LeaderBoard';
+import SessionBooking from './ui/SessionBooking';
+// import VideoRoom from './ui/VideoRoom';
 function App() {
   return (
     <Router>
       <PeerProvider>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/room/:roomId" element={<Room />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/landing" element={<Landing />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/badges" element={<Badges />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/sessionbooking" element={<SessionBooking />} />
+
+          {/* <Route path="/room/:roomId" element={<VideoRoom />} /> */}
           <Route path="/avatar" element={<AvatarEditor />} />
         </Routes>
       </PeerProvider>

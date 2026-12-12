@@ -1,6 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useParams } from 'react-router-dom';
-import { PeerProvider, usePeer } from './context/PeerContext';
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { PeerProvider } from './context/PeerContext';
 import PhysicsCanvas from './components/PhysicsCanvas';
 import './App.css';
 
@@ -20,18 +20,22 @@ import AvatarOwned from './ui/AvatarOwned';
 import { SignedIn, SignedOut, SignIn, RedirectToSignIn } from '@clerk/clerk-react';
 import OnlineHeartbeat from './components/OnlineHeartbeat';
 
-function App() {
-  const ProtectedRoute = ({ children }) => (
+function ProtectedRoute({ clerkEnabled }) {
+  if (!clerkEnabled) return <Outlet />;
+
+  return (
     <>
-      <SignedIn>{children}</SignedIn>
+      <SignedIn><Outlet /></SignedIn>
       <SignedOut><RedirectToSignIn /></SignedOut>
     </>
   );
+}
 
+function App({ clerkEnabled = false }) {
   return (
     <Router>
       <PeerProvider>
-        <OnlineHeartbeat />
+        <OnlineHeartbeat clerkEnabled={clerkEnabled} />
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Landing />} />
@@ -39,26 +43,32 @@ function App() {
           <Route
             path="/sign-in/*"
             element={
-              <div className="flex items-center justify-center h-screen bg-black">
-                <SignIn routing="path" path="/sign-in" afterSignInUrl="/dashboard" />
-              </div>
+              clerkEnabled ? (
+                <div className="flex items-center justify-center h-screen bg-black">
+                  <SignIn routing="path" path="/sign-in" afterSignInUrl="/dashboard" />
+                </div>
+              ) : (
+                <Navigate to="/dashboard" replace />
+              )
             }
           />
 
           {/* Protected Routes */}
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/calendar" element={<ProtectedRoute><Calendar /></ProtectedRoute>} />
-          {/* <Route path="/badges" element={<ProtectedRoute><Badges /></ProtectedRoute>} /> */}
-          <Route path="/achievement" element={<ProtectedRoute><AchievementPageGallery /></ProtectedRoute>} />
-          <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
-          <Route path="/sessionbooking" element={<ProtectedRoute><SessionBooking /></ProtectedRoute>} />
-          <Route path="/onlinepartner" element={<ProtectedRoute><OnlinePartner /></ProtectedRoute>} />
-          <Route path="/partnermatchingarena" element={<ProtectedRoute><PartnerMatchingArena /></ProtectedRoute>} />
+          <Route element={<ProtectedRoute clerkEnabled={clerkEnabled} />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/calendar" element={<Calendar />} />
+            {/* <Route path="/badges" element={<Badges />} /> */}
+            <Route path="/achievement" element={<AchievementPageGallery />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/sessionbooking" element={<SessionBooking />} />
+            <Route path="/onlinepartner" element={<OnlinePartner />} />
+            <Route path="/partnermatchingarena" element={<PartnerMatchingArena />} />
 
-          <Route path="/room/:roomId" element={<ProtectedRoute><VideoRoom /></ProtectedRoute>} />
-          <Route path="/room" element={<ProtectedRoute><VideoRoom /></ProtectedRoute>} />
-          <Route path="/avatar" element={<ProtectedRoute><AvatarEditor /></ProtectedRoute>} />
-          <Route path="/avatarowned" element={<ProtectedRoute><AvatarOwned /></ProtectedRoute>} />
+            <Route path="/room/:roomId" element={<VideoRoom />} />
+            <Route path="/room" element={<VideoRoom />} />
+            <Route path="/avatar" element={<AvatarEditor />} />
+            <Route path="/avatarowned" element={<AvatarOwned />} />
+          </Route>
         </Routes>
       </PeerProvider>
     </Router>

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, Suspense, useRef } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import {
     OrbitControls,
@@ -27,7 +27,7 @@ const MODELS = {
     titans: { // Assuming characterOne is the 'upgrade'
         id: 'titans',
         name: 'Titan One',
-        url: '/3dCharacters/characterOne.glb',
+        url: '/3dCharacters/RosaSaelescharacter.glb',
         description: 'Advanced focus assist unit with enhanced feedback.',
         unlockCondition: 'Reach Level 5',
         levelRequired: 5
@@ -39,6 +39,16 @@ const ANIMATION_TIERS = {
     active: { level: 2, anims: ['walking', 'run'] },
     celebration: { level: 5, anims: ['dance', 'jump'] }
 };
+
+const DEFAULT_ANIMATION = 'Capoeira0';
+
+// Keep the generic Mixamo clip at the bottom of the list
+const sortAnimations = (animations) =>
+    [...animations].sort((a, b) => {
+        const aIsMixamo = a.toLowerCase().includes('mixamo');
+        const bIsMixamo = b.toLowerCase().includes('mixamo');
+        return Number(aIsMixamo) - Number(bIsMixamo);
+    });
 
 // --- COMPONENTS ---
 
@@ -61,7 +71,7 @@ function Loader() {
     );
 }
 
-function AvatarDisplay({ modelUrl, currentAnimation, onAnimationsLoaded, isLocked, scale = 1 }) {
+function AvatarDisplay({ modelUrl, currentAnimation, onAnimationsLoaded, scale = 1 }) {
     const { scene, animations } = useGLTF(modelUrl);
     const { actions, names } = useAnimations(animations, scene);
 
@@ -102,14 +112,25 @@ function AvatarDisplay({ modelUrl, currentAnimation, onAnimationsLoaded, isLocke
 
 export default function AvatarOwned() {
     // State
-    const [userLevel, setUserLevel] = useState(3); // Mock user level
+    const [userLevel, setUserLevel] = useState(5); // Demo: start at level 5 so every model is unlocked
     const [selectedModelId, setSelectedModelId] = useState('rosa');
-    const [currentAnimation, setCurrentAnimation] = useState('Idle');
+    const [currentAnimation, setCurrentAnimation] = useState(DEFAULT_ANIMATION);
     const [availableModelAnims, setAvailableModelAnims] = useState([]);
-    const [avatarScale, setAvatarScale] = useState(1);
+    const [avatarScale, setAvatarScale] = useState(0.01);
 
     const selectedModel = MODELS[selectedModelId];
     const isModelLocked = userLevel < selectedModel.levelRequired;
+
+    const handleAnimationsLoaded = useCallback((names) => {
+        setAvailableModelAnims(names);
+        setCurrentAnimation((prev) => {
+            if (prev && names.includes(prev)) return prev;
+            return names.find((name) => name.toLowerCase().includes('capoeira'))
+                || names.find((name) => name.toLowerCase().includes('idle'))
+                || names[0]
+                || prev;
+        });
+    }, []);
 
     // Determine unlocked animations for the CURRENT model (even if model is locked, show what it HAS)
     // In a real app, this map would be precise.
@@ -147,8 +168,7 @@ export default function AvatarOwned() {
                                     key={selectedModel.url} // Re-mount on model change
                                     modelUrl={selectedModel.url}
                                     currentAnimation={currentAnimation}
-                                    onAnimationsLoaded={setAvailableModelAnims}
-                                    isLocked={isModelLocked}
+                                    onAnimationsLoaded={handleAnimationsLoaded}
                                     scale={avatarScale}
                                 />
                             </Float>
@@ -253,7 +273,7 @@ export default function AvatarOwned() {
                             </div>
                         ) : (
                             <div className="grid grid-cols-1 gap-2">
-                                {availableModelAnims.map((anim) => {
+                                {sortAnimations(availableModelAnims).map((anim) => {
                                     const status = getAnimationStatus(anim); // 'locked' | 'unlocked'
                                     const isLocked = status === 'locked';
 

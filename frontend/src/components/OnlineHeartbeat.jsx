@@ -3,7 +3,7 @@ import { useUser } from '@clerk/clerk-react';
 
 const BACKEND_URL = 'http://localhost:3000'; // Adjust if deployed
 
-export default function OnlineHeartbeat() {
+function ClerkHeartbeat() {
     const { user, isSignedIn } = useUser();
 
     useEffect(() => {
@@ -40,4 +40,11 @@ export default function OnlineHeartbeat() {
     }, [user, isSignedIn]);
 
     return null; // This component renders nothing
+}
+
+export default function OnlineHeartbeat({ clerkEnabled = false }) {
+    // Without a Clerk publishable key there is no user identity to send heartbeats for.
+    if (!clerkEnabled) return null;
+
+    return <ClerkHeartbeat />;
 }
